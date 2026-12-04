@@ -19,7 +19,7 @@ const lsSet=v=>{try{localStorage.setItem('biblio:auteur',JSON.stringify(v))}catc
 function css(){if(document.getElementById('bibp-css'))return;const s=document.createElement('style');s.id='bibp-css';
  s.textContent=`.bibp-ov{position:fixed;inset:0;z-index:99999;background:rgba(10,15,30,.62);display:flex;align-items:center;justify-content:center;padding:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 .bibp-b{background:#fff;color:#1b2333;border-radius:18px;max-width:460px;width:100%;max-height:92vh;overflow:auto;padding:20px 20px 16px;box-shadow:0 20px 60px rgba(0,0,0,.35);text-align:left}
-.bibp-b h2{margin:0 0 6px;font-size:1.2rem;line-height:1.25}.bibp-b p{margin:0 0 10px;font-size:.88rem;color:#475069;line-height:1.4}
+.bibp-b h2{text-transform:none;letter-spacing:normal;font-family:inherit;margin:0 0 6px;font-size:1.2rem;line-height:1.25}.bibp-b p{margin:0 0 10px;font-size:.88rem;color:#475069;line-height:1.4}
 .bibp-b label{display:block;font-size:.8rem;font-weight:700;color:#475069;margin:8px 0 0}
 .bibp-b input:not([type=checkbox]),.bibp-b select,.bibp-b textarea{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:16px;margin-top:4px;padding:9px 11px;border:1.5px solid #cfd6e4;border-radius:10px;background:#fff;color:#1b2333}
 .bibp-b .g{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:420px){.bibp-b .g{grid-template-columns:1fr}}
@@ -39,10 +39,10 @@ async function envoyer(c){const f=nomF(c),t=txt(c),fi=new File([t],f,{type:'appl
 /* Fenêtre « Partager » */
 function partager(c){const o=ouvrir(`<div class="bibp-b"><h2>Partager « ${esc(c.nom)} »</h2><p>${c.resume?esc(c.resume)+' · ':''}fichier .json sans aucune donnée d'élève</p>
  <button type="button" data-a="dl">⬇ Télécharger le fichier</button><button type="button" class="alt" data-a="en">📤 Envoyer (mail, ENT, messagerie…)</button>
- <button type="button" class="alt" data-a="bi">📚 Proposer à la bibliothèque VinZ'Neuron</button>
- <div class="row"><a class="bt alt" href="${SITE}?app=${encodeURIComponent(c.app)}" target="_blank" rel="noopener">Voir la bibliothèque ↗</a><button type="button" class="alt" data-a="x">Fermer</button></div></div>`);
+ ${c.biblio===false?'':`<button type="button" class="alt" data-a="bi">📚 Proposer à la bibliothèque VinZ'Neuron</button>`}
+ <div class="row">${c.biblio===false?'':`<a class="bt alt" href="${SITE}?app=${encodeURIComponent(c.app)}" target="_blank" rel="noopener">Voir la bibliothèque ↗</a>`}<button type="button" class="alt" data-a="x">Fermer</button></div></div>`);
  const fin=()=>o.remove(),q=a=>o.querySelector(`[data-a=${a}]`);o.onclick=e=>{if(e.target==o)fin()};
- q('dl').onclick=()=>{dl(nomF(c),txt(c));fin()};q('en').onclick=()=>{fin();envoyer(c)};q('x').onclick=fin;q('bi').onclick=()=>{fin();proposer(c)}}
+ q('dl').onclick=()=>{dl(nomF(c),txt(c));fin()};q('en').onclick=()=>{fin();envoyer(c)};q('x').onclick=fin;if(q('bi'))q('bi').onclick=()=>{fin();proposer(c)}}
 /* Fiche de proposition */
 function proposer(c){const P=lsGet();
  const o=ouvrir(`<form class="bibp-b"><h2>📚 Proposer à la bibliothèque</h2><p>Ton modèle sera vérifié puis publié sur le site VinZ'Neuron, avec ton nom, pour que les collègues puissent l'utiliser. Le fichier ne contient que les réglages : aucune donnée d'élève ni de classe.</p>
