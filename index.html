@@ -88,7 +88,7 @@ header img:hover{transform:rotate(-5deg) scale(1.05)}
  </div>
  <div class="bar">
   <input id="name" aria-label="Nom de la séance" style="flex:1;font-weight:700;font-size:18px">
-  <button id="share">📚 Partager / bibliothèque</button><button id="exp">Exporter CSV</button><button id="imp">Importer</button><input type="file" id="file" accept=".json,application/json,.csv,text/csv" hidden>
+  <button id="share">📚 Partager / bibliothèque</button><button id="exp">Exporter CSV</button><button id="imp">Importer</button><button id="scanq">📷 Scanner un QR</button><input type="file" id="file" accept=".json,application/json,.csv,text/csv" hidden>
  </div>
  <div class="mini" id="mini"></div>
  <div class="sum"><span id="s1"></span><button id="adds2">+ Nouvelle série</button><span>Durée totale <b id="s2"></b></span></div>
@@ -232,6 +232,7 @@ const sw=(o)=>({name:String(o.name||'Séance').slice(0,60),series:(Array.isArray
 function importJson(o){const L=(o&&o.app==='tabatimer'&&Array.isArray(o.seances)?o.seances:[]).slice(0,30).map(sw).filter(w=>w.series.length);if(!L.length)throw 0;L.forEach(w=>S.w.push(w));return L.length}
 $('share').onclick=()=>{const w=W();BIBP.partager({app:'tabatimer',appNom:'TabaTimer',prefixe:'TabaTimer',activite:'Fractionné / Tabata',nom:w.name,desc:'',
  resume:w.series.length+' série'+(w.series.length>1?'s':''),fichier:{app:'tabatimer',type:'modele',v:1,nom:w.name,desc:'',seances:[sw(w)]}})};
+$('scanq').onclick=()=>BIBP.scanner(o=>{const n=importJson(o);S.cur=S.w.length-n;render();alertBox(n+' séance(s) importée(s) par QR code.')});
 BIBP.depuisLien(o=>{const n=importJson(o);S.cur=S.w.length-n;render();alertBox(n+' séance(s) importée(s) depuis la bibliothèque.')});
 
 // Minuteur
