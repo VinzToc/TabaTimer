@@ -1,5 +1,12 @@
 [
  {
+  "v": "1.2.0",
+  "date": "2026-12-04",
+  "items": [
+   "Nouveau bouton « Partager / bibliothèque » : télécharge ou envoie ta séance en fichier .json, ou la propose directement à la bibliothèque VinZ'Neuron. L'import accepte désormais les fichiers .json et .csv."
+  ]
+ },
+ {
   "v": "1.1.3",
   "date": "2026-11-30",
   "items": [
